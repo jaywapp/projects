@@ -87,3 +87,40 @@ for (const [label, text] of [
     assert.ok(errors.some((e) => e.includes('forbidden content')), errors.join('\n'));
   });
 }
+
+for (const key of ['constructor', 'toString', '__proto__']) {
+  test(`rejects an unknown property named like an inherited one: ${key}`, () => {
+    const project = JSON.parse(JSON.stringify(sample()).replace('"id"', `${JSON.stringify(key)}:"x","id"`));
+    const errors = errorsFor(project);
+    assert.ok(errors.some((e) => e.includes(`unknown property "${key}"`)), errors.join('\n'));
+  });
+}
+
+test('reports a missing required field', () => {
+  const project = sample();
+  delete project.summary;
+  const errors = errorsFor(project);
+  assert.ok(errors.some((e) => e.includes('missing required "summary"')), errors.join('\n'));
+});
+
+test('fails on an unsupported schema keyword even when no data reaches it', () => {
+  const altered = structuredClone(schema);
+  altered.$defs.project.properties.evidence.items.properties.url.format = 'uri';
+  assert.throws(() => validate({ schemaVersion: 1, projects: [sample()] }, altered), /Unsupported schema keyword "format"/);
+});
+
+for (const [label, overrides] of [
+  ['service link', { links: { repository: null, service: 'https://github.com/example/private-repo', release: null } }],
+  ['release link', { links: { repository: null, service: null, release: 'https://github.com/example/private-repo/releases' } }],
+  ['evidence url', { links: { repository: null, service: null, release: null }, evidence: [{ label: 'x', url: 'https://github.com/example/private-repo/pull/1' }] }],
+]) {
+  test(`rejects a repository host in a private project's ${label}`, () => {
+    const errors = errorsFor(sample({ visibility: 'private', ...overrides }));
+    assert.ok(errors.some((e) => e.includes('must not link to a repository host')), errors.join('\n'));
+  });
+}
+
+test('allows a private project with a non-repository service link', () => {
+  const errors = errorsFor(sample({ visibility: 'private', links: { repository: null, service: 'https://example.com', release: null } }));
+  assert.deepEqual(errors, []);
+});

@@ -32,6 +32,8 @@ export const FORBIDDEN_PATTERNS = [
   { name: 'phone number', re: /\b01[016789]-?\d{3,4}-?\d{4}\b/ },
 ];
 
+const REPOSITORY_HOST = /^https:\/\/([A-Za-z0-9-]+\.)*(github\.com|githubusercontent\.com|gitlab\.com|bitbucket\.org)(\/|$)/i;
+
 function typeOf(value) {
   if (value === null) return 'null';
   if (Array.isArray(value)) return 'array';
@@ -53,10 +55,23 @@ function resolveRef(root, ref) {
   }, root);
 }
 
-export function validateSchema(value, schema, root = schema, path = '$', errors = []) {
+// Walks the whole schema up front so an unsupported keyword fails even when no data reaches it.
+export function assertSupportedSchema(schema, path = '#') {
+  if (schema === null || typeof schema !== 'object' || Array.isArray(schema)) return;
   for (const key of Object.keys(schema)) {
     if (!SUPPORTED_KEYWORDS.has(key)) throw new Error(`Unsupported schema keyword "${key}" at ${path}`);
   }
+  for (const group of ['properties', '$defs']) {
+    for (const [key, child] of Object.entries(schema[group] ?? {})) {
+      assertSupportedSchema(child, `${path}/${group}/${key}`);
+    }
+  }
+  assertSupportedSchema(schema.items, `${path}/items`);
+  assertSupportedSchema(schema.additionalProperties, `${path}/additionalProperties`);
+}
+
+export function validateSchema(value, schema, root = schema, path = '$', errors = []) {
+  if (schema === root && path === '$') assertSupportedSchema(schema);
   if (schema.$ref) validateSchema(value, resolveRef(root, schema.$ref), root, path, errors);
 
   if (schema.type !== undefined) {
@@ -82,11 +97,11 @@ export function validateSchema(value, schema, root = schema, path = '$', errors 
   }
   if (typeOf(value) === 'object') {
     for (const key of schema.required ?? []) {
-      if (!(key in value)) errors.push(`${path}: missing required "${key}"`);
+      if (!Object.hasOwn(value, key)) errors.push(`${path}: missing required "${key}"`);
     }
     const props = schema.properties ?? {};
     for (const [key, child] of Object.entries(value)) {
-      if (key in props) {
+      if (Object.hasOwn(props, key)) {
         validateSchema(child, props[key], root, `${path}.${key}`, errors);
       } else if (schema.additionalProperties === false) {
         errors.push(`${path}: unknown property "${key}"`);
@@ -131,8 +146,21 @@ export function validateContract(data) {
       if (seenRepos.has(key)) errors.push(`${at}.links.repository: duplicate repository (also ${seenRepos.get(key)})`);
       else seenRepos.set(key, at);
     }
-    if (p?.visibility === 'private' && links.repository != null) {
-      errors.push(`${at}.links.repository: private projects must not expose a repository link`);
+    if (p?.visibility === 'private') {
+      if (links.repository != null) {
+        errors.push(`${at}.links.repository: private projects must not expose a repository link`);
+      }
+      // A repository address in any other URL field would expose the private repository just the same.
+      const otherUrls = [
+        ['links.service', links.service],
+        ['links.release', links.release],
+        ...(Array.isArray(p.evidence) ? p.evidence.map((e, j) => [`evidence[${j}].url`, e?.url]) : []),
+      ];
+      for (const [field, url] of otherUrls) {
+        if (typeof url === 'string' && REPOSITORY_HOST.test(url)) {
+          errors.push(`${at}.${field}: private projects must not link to a repository host`);
+        }
+      }
     }
     if (p?.status === 'operating' && links.service == null) {
       errors.push(`${at}: status "operating" requires links.service`);
