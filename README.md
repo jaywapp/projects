@@ -242,6 +242,23 @@
 
 ---
 
+## 🧾 프로젝트 메타데이터 계약
+
+포트폴리오와 GitHub 프로필이 함께 쓸 수 있는 공개 프로젝트 정보는 [`data/projects.json`](./data/projects.json)에 있습니다.
+
+- 스키마: [`schema/projects.schema.json`](./schema/projects.schema.json) — 고유 `id`, 공개 범위(`visibility`), 상태(`status`), 저장소·서비스·릴리스 링크, 확인된 기능과 예정 기능을 나눠 관리합니다.
+- 공개 정책: [`docs/public-metadata-policy.md`](./docs/public-metadata-policy.md) — 이 파일의 값은 모두 공개됩니다. 비공개 정보는 처음부터 넣지 않습니다.
+- 검증 (Node 18+, 의존성 없음):
+
+```sh
+node scripts/validate-projects.mjs
+node --test scripts/validate-projects.test.mjs
+```
+
+<br/>
+
+---
+
 <div align="center">
   <a href="https://github.com/jaywapp">
     <img src="https://github-readme-stats.vercel.app/api?username=jaywapp&show_icons=true&theme=default&hide_border=true" />
