@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jaywapp/projects/schema/projects.schema.json",
+  "title": "jaywapp public project metadata",
+  "description": "Public project facts shared by the portfolio site and the GitHub profile. Every value in this file is public by definition.",
+  "type": "object",
+  "required": ["schemaVersion", "projects"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/project" }
+    }
+  },
+  "$defs": {
+    "url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "nullableUrl": {
+      "type": ["string", "null"],
+      "pattern": "^https://[^\\s]+$"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "visibility",
+        "status",
+        "category",
+        "summary",
+        "techStack",
+        "links",
+        "features",
+        "lastUpdated",
+        "lastVerifiedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable unique identifier. Lowercase kebab-case. Never reuse or rename once published.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "description": "Public display name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "description": "Optional id that ties several repositories into one product (e.g. a multi-repo service).",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "visibility": {
+          "description": "Source repository visibility. 'private' entries must not expose a repository link.",
+          "enum": ["public", "private"]
+        },
+        "status": {
+          "description": "Development state. Use 'unknown' when no public source confirms it.",
+          "enum": ["operating", "released", "alpha", "in-development", "discontinued", "unknown"]
+        },
+        "category": {
+          "enum": [
+            "ai-agentic",
+            "web-fullstack",
+            "mobile",
+            "desktop",
+            "dotnet-library",
+            "utility",
+            "study"
+          ]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "summary": {
+          "description": "One-line public introduction (Korean).",
+          "type": "string",
+          "minLength": 1
+        },
+        "techStack": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "links": {
+          "type": "object",
+          "required": ["repository", "service", "release"],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "description": "Source repository. Must be null for private projects.",
+              "$ref": "#/$defs/nullableUrl"
+            },
+            "service": {
+              "description": "Live service or demo users can open.",
+              "$ref": "#/$defs/nullableUrl"
+            },
+            "release": {
+              "description": "Release, package or store page users can install from.",
+              "$ref": "#/$defs/nullableUrl"
+            }
+          }
+        },
+        "evidence": {
+          "description": "Public documents, reports or demos that back the claims.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "url": { "$ref": "#/$defs/url" }
+            }
+          }
+        },
+        "features": {
+          "type": "object",
+          "required": ["confirmed", "planned"],
+          "additionalProperties": false,
+          "properties": {
+            "confirmed": {
+              "description": "Features documented as implemented in a public source.",
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "planned": {
+              "description": "Features not implemented yet. Never mix with confirmed.",
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "lastUpdated": {
+          "description": "Last known project update (YYYY-MM) or null when unknown.",
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+        },
+        "lastVerifiedAt": {
+          "description": "Date (YYYY-MM-DD) when a person checked these facts against the real project, or null.",
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+        }
+      }
+    }
+  }
+}

@@ -14,3 +14,9 @@
 - 시크릿·토큰·키·`.env` 값은 문서·로그·커밋에 기록하지 않습니다.
 
 이 저장소의 기존 문서 인덱스와 생성 규칙이 있으면 그 규칙을 우선하며, 기존 파일을 덮어쓰지 않습니다.
+
+## 문서 목록
+
+- [공개 프로젝트 메타데이터 정책](./public-metadata-policy.md)
+- 프로젝트 메타데이터 계약: [분석](./project-metadata-contract-analysis.md) · [설계](./project-metadata-contract-design.md) · [작업](./project-metadata-contract-tasks.md)
+- 워크스페이스 환경 설정: [분석](./workspace-environment-setup-analysis.md) · [설계](./workspace-environment-setup-design.md) · [작업](./workspace-environment-setup-tasks.md)

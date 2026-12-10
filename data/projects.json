@@ -1,0 +1,256 @@
+{
+  "$schema": "../schema/projects.schema.json",
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "asset-management",
+      "name": "asset-management",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "ai-agentic",
+      "summary": "Claude SDK로 자산 데이터를 분석·해설하는 가족 자산관리 AI 대시보드",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Anthropic SDK",
+        "Drizzle ORM",
+        "Neon Postgres"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/asset-management",
+        "service": null,
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "@anthropic-ai/sdk 기반 자산 분석·리포트 자동 생성",
+          "Next.js App Router + NextAuth 인증, Drizzle ORM + Neon(Serverless Postgres)",
+          "yahoo-finance2 시세 연동, Recharts 시각화, Vercel 배포"
+        ],
+        "planned": []
+      },
+      "lastUpdated": "2026-06",
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "claude-buffett",
+      "name": "claude-buffett",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "ai-agentic",
+      "featured": true,
+      "summary": "Claude AI 기반 주식 투자 분석 자동화 시스템 — 종목 분석·일간/주간 시장 리포트 자동 작성",
+      "techStack": [
+        "Python",
+        "Claude AI"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/claude-buffett",
+        "service": "https://jaywapp.github.io/claude-buffett/",
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "요청·일간·주간 리포트를 마크다운으로 자동 생성하는 파이프라인",
+          "GitHub Pages 웹뷰어로 모바일·PC에서 리포트 열람"
+        ],
+        "planned": []
+      },
+      "lastUpdated": "2026-06",
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "jaywapp-marketplace",
+      "name": "jaywapp-marketplace",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "ai-agentic",
+      "summary": "Claude Code 플러그인 · MCP 서버 · Codex · Cursor 확장을 등록·공유하는 통합 마켓플레이스",
+      "techStack": [
+        "JavaScript",
+        "MCP"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/jaywapp-marketplace",
+        "service": null,
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "플러그인 공통 메타데이터 스키마 + 멀티 런타임(.claude-plugin / .codex-plugin / .cursor-plugin)",
+          "validate-plugin 스키마 검증 + build-registry로 registry.json 자동 빌드"
+        ],
+        "planned": []
+      },
+      "lastUpdated": "2026-05",
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "claude-skills",
+      "name": "claude-skills",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "ai-agentic",
+      "summary": "반복 작업을 표준화한 개인용 Claude Code 스킬 라이브러리",
+      "techStack": [
+        "Claude Code"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/claude-skills",
+        "service": null,
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "각 스킬은 독립 SKILL.md 본체로 구성, ~/.claude/skills/에 복사해 사용"
+        ],
+        "planned": []
+      },
+      "lastUpdated": "2026-04",
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "crewith",
+      "name": "crewith",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "web-fullstack",
+      "summary": "관리자 웹 · 회원 앱 · 운영진 앱으로 구성된 크루/팀 운영 풀스택 솔루션",
+      "techStack": [
+        "Flutter",
+        "Firebase",
+        "PostgreSQL"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/crewith",
+        "service": null,
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "기획(브리프·요구사항·MVP·로드맵)부터 설계(데이터 모델·API·UI·Firebase 보안 규칙), QA 체크리스트까지 전 산출물 문서화"
+        ],
+        "planned": []
+      },
+      "lastUpdated": "2026-05",
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "squad-maker",
+      "name": "squad-maker",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "web-fullstack",
+      "summary": "라인업을 짜고 공격 패턴을 GIF로 만들어 공유하는 축구 스쿼드 메이커 웹앱",
+      "techStack": [
+        "HTML5",
+        "JavaScript"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/squad-maker",
+        "service": "https://jaywapp.github.io/squad-maker/",
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "5~11인제 포메이션 프리셋·드래그 배치·PNG 내보내기",
+          "공격 패턴 경로 그리기 → ease-in-out 애니메이션 → 단일/연속 GIF 저장"
+        ],
+        "planned": []
+      },
+      "lastUpdated": "2026-06",
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "unreal-editor-bridge",
+      "name": "UnrealEditorBridge",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "desktop",
+      "summary": "UE5 Editor ↔ .NET/WPF 도구 간 실시간 IPC 브리지",
+      "techStack": [
+        "C#",
+        ".NET 8",
+        "Unreal Engine 5"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/UnrealEditorBridge",
+        "service": null,
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "Memory-Mapped File(MMF) 기반 단방향 IPC — 에셋 스냅샷(최대 4MB), Ring Buffer 이벤트 스트림(6,144 슬롯), Heartbeat 모니터링",
+          "Protocol / Adapter / WPF 3계층 분리"
+        ],
+        "planned": []
+      },
+      "lastUpdated": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "excel-to-resx-converter",
+      "name": "ExcelToResxConverter",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "utility",
+      "summary": "Excel → .resx 리소스 파일 변환기",
+      "techStack": [
+        "C#"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/ExcelToResxConverter",
+        "service": null,
+        "release": null
+      },
+      "features": {
+        "confirmed": [],
+        "planned": []
+      },
+      "lastUpdated": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "csharp-tip",
+      "name": "csharp-tip",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "study",
+      "summary": "C# 개발 팁 모음집",
+      "techStack": [
+        "C#"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/csharp-tip",
+        "service": null,
+        "release": null
+      },
+      "features": {
+        "confirmed": [],
+        "planned": []
+      },
+      "lastUpdated": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "wiki",
+      "name": "wiki",
+      "visibility": "public",
+      "status": "unknown",
+      "category": "study",
+      "summary": "개인 위키",
+      "techStack": [],
+      "links": {
+        "repository": "https://github.com/jaywapp/wiki",
+        "service": null,
+        "release": null
+      },
+      "features": {
+        "confirmed": [],
+        "planned": []
+      },
+      "lastUpdated": null,
+      "lastVerifiedAt": null
+    }
+  ]
+}
