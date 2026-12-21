@@ -60,6 +60,22 @@
 
 ---
 
+### [AI Usage Dashboard](https://github.com/jaywapp/AiUsageWidget) — *로컬 AI 사용량 대시보드*
+> Claude Code와 Codex CLI의 로컬 기록을 읽어 기간별, 모델별 토큰 사용량을 비교합니다.
+
+- [Windows 설치 파일과 ZIP 다운로드](https://github.com/jaywapp/AiUsageWidget/releases)
+
+---
+
+### [TimeTree MCP](https://github.com/jaywapp/TimeTree-MCP) — *비공식 개인용 일정 연동*
+> [원본 서버](https://github.com/ehs208/TimeTree-MCP)를 포크해 AI 도구가 일정을 조회할 때 쓸 수 있는 읽기 전용 모드를 추가했습니다.
+
+- [읽기 전용 모드와 시간대 기본값](https://github.com/jaywapp/TimeTree-MCP/pull/4)
+- [동시 요청 간 로그인 작업 공유](https://github.com/jaywapp/TimeTree-MCP/commit/5afafcdc0c80b1de4627049a4bd7c9bacd46a1cd)
+- 비공식 API를 사용하므로 서비스 변경에 따라 동작이 달라질 수 있습니다.
+
+---
+
 ### [AssetManagement](https://github.com/jaywapp/asset-management) — *Family Asset Management*
 > Claude SDK로 자산 데이터를 분석·해설하는 **가족 자산관리 AI 대시보드**
 
@@ -178,6 +194,11 @@
 
 ---
 
+### [동네화폐 지도](https://gift-certificate-map.vercel.app/) — *성남사랑상품권 가맹점 찾기*
+> 경기도 가맹점 데이터를 바탕으로 성남사랑상품권을 쓸 수 있는 가게를 지역과 업종별로 검색합니다.
+
+---
+
 ### 경충FC — *동호회 운영 서비스*
 
 | Repository | 역할 | 스택 |
@@ -231,7 +252,7 @@
 ---
 
 ### [UnrealEditorBridge](https://github.com/jaywapp/UnrealEditorBridge)
-> UE5 Editor ↔ .NET/WPF 도구 간 **실시간 IPC 브리지**
+> UE5 에디터에서 외부 .NET·WPF 도구로 에셋 정보와 변경 이벤트를 전달하는 **공유 메모리 기반 IPC 브리지**
 
 ![C#](https://img.shields.io/badge/C%23-%23239120.svg?style=flat-square&logo=c-sharp&logoColor=white)
 ![.NET 8](https://img.shields.io/badge/.NET_8-5C2D91?style=flat-square&logo=.net&logoColor=white)
@@ -284,7 +305,7 @@
 | [csharp-tip](https://github.com/jaywapp/csharp-tip) | C# 개발 팁 모음집 |
 | [Jaywapp.Algorithm.KMP](https://github.com/jaywapp/jaywapp-libs/tree/master/src/Jaywapp.Algorithm.KMP) | KMP 문자열 검색 알고리즘 예제 |
 | [reverse-proxy-tutorial](https://github.com/jaywapp/reverse-proxy-tutorial) | YARP로 여러 웹앱을 한 도메인에 연결하는 예제 |
-| [wiki](https://github.com/jaywapp/wiki) | 개인 위키 |
+| [wiki](https://github.com/jaywapp/wiki) | [기술 위키 읽기](https://jaywapp-wiki.vercel.app/) · 개발 도구, AI 활용법과 문제 해결 기록 |
 
 <br/>
 
