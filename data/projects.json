@@ -162,6 +162,55 @@
       "lastVerifiedAt": null
     },
     {
+      "id": "kleague-transfers",
+      "name": "K리그 이적현황 데이터 보드",
+      "visibility": "public",
+      "status": "operating",
+      "category": "web-fullstack",
+      "summary": "K리그1·2 구단별 선수 이적과 코칭스태프 변동을 보여 주는 웹앱",
+      "techStack": [
+        "JavaScript",
+        "Vercel Functions",
+        "Neon PostgreSQL"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/kleague-transfers",
+        "service": "https://k-league-transfers.kr/",
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "구단별 영입과 방출 조회",
+          "공식 발표, 언론 보도, 미확인 소문 필터"
+        ],
+        "planned": []
+      },
+      "lastUpdated": "2026-12",
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "blessbox",
+      "name": "축의함",
+      "visibility": "private",
+      "status": "operating",
+      "category": "web-fullstack",
+      "summary": "하객의 축의금과 예비부부의 예식 비용을 계산하는 웹앱",
+      "techStack": [],
+      "links": {
+        "repository": null,
+        "service": "https://blessbox.vercel.app/",
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "관계와 식대, 참석 인원에 따른 축의금 추천"
+        ],
+        "planned": []
+      },
+      "lastUpdated": null,
+      "lastVerifiedAt": null
+    },
+    {
       "id": "unreal-editor-bridge",
       "name": "UnrealEditorBridge",
       "visibility": "public",
