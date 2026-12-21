@@ -211,12 +211,35 @@
       "lastVerifiedAt": null
     },
     {
+      "id": "local-currency-map",
+      "name": "동네화폐 지도",
+      "visibility": "private",
+      "status": "operating",
+      "category": "web-fullstack",
+      "summary": "성남사랑상품권 가맹점을 지역과 업종별로 찾는 지도",
+      "techStack": [],
+      "links": {
+        "repository": null,
+        "service": "https://gift-certificate-map.vercel.app/",
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "가맹점 검색",
+          "지역과 업종 필터"
+        ],
+        "planned": []
+      },
+      "lastUpdated": null,
+      "lastVerifiedAt": null
+    },
+    {
       "id": "unreal-editor-bridge",
       "name": "UnrealEditorBridge",
       "visibility": "public",
       "status": "unknown",
       "category": "desktop",
-      "summary": "UE5 Editor ↔ .NET/WPF 도구 간 실시간 IPC 브리지",
+      "summary": "UE5 에디터에서 외부 .NET·WPF 도구로 에셋 정보와 이벤트를 전달하는 공유 메모리 기반 IPC 브리지",
       "techStack": [
         "C#",
         ".NET 8",
@@ -285,17 +308,20 @@
       "id": "wiki",
       "name": "wiki",
       "visibility": "public",
-      "status": "unknown",
+      "status": "operating",
       "category": "study",
-      "summary": "개인 위키",
+      "summary": "개발 도구, AI 활용법, 문제 해결 과정과 프로젝트 설계 결정을 기록하는 기술 위키",
       "techStack": [],
       "links": {
         "repository": "https://github.com/jaywapp/wiki",
-        "service": null,
+        "service": "https://jaywapp-wiki.vercel.app/",
         "release": null
       },
       "features": {
-        "confirmed": [],
+        "confirmed": [
+          "분류별 기술 문서 탐색",
+          "GitHub 원문 연결"
+        ],
         "planned": []
       },
       "lastUpdated": null,
@@ -400,6 +426,57 @@
         "confirmed": [
           "로컬 사용 기록 분석",
           "작업별 입력·출력·캐시 사용량 집계"
+        ],
+        "planned": []
+      },
+      "lastUpdated": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "ai-usage-dashboard",
+      "name": "AI Usage Dashboard",
+      "visibility": "public",
+      "status": "released",
+      "category": "utility",
+      "summary": "Claude Code와 Codex CLI의 로컬 토큰 사용량을 비교하는 대시보드",
+      "techStack": [
+        "Node.js",
+        "Chart.js"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/AiUsageWidget",
+        "service": null,
+        "release": "https://github.com/jaywapp/AiUsageWidget/releases"
+      },
+      "features": {
+        "confirmed": [
+          "기간별, 도구별, 모델별 토큰 사용량 집계"
+        ],
+        "planned": []
+      },
+      "lastUpdated": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "timetree-mcp",
+      "name": "TimeTree MCP",
+      "visibility": "public",
+      "status": "released",
+      "category": "ai-agentic",
+      "summary": "비공식 개인용 TimeTree MCP 서버 포크",
+      "techStack": [
+        "Node.js",
+        "MCP"
+      ],
+      "links": {
+        "repository": "https://github.com/jaywapp/TimeTree-MCP",
+        "service": null,
+        "release": null
+      },
+      "features": {
+        "confirmed": [
+          "읽기 전용 모드 추가",
+          "동시 요청 간 로그인 작업 공유"
         ],
         "planned": []
       },
